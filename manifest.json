@@ -1,0 +1,29 @@
+{
+  "name": "Ai Research Assistant",
+  "description": "Ai Research Assistant is a Chrome extension that helps you with your research by providing AI-powered suggestions and insights.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Ai Research Assistant"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://localhost:8080/*",
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+
+}

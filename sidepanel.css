@@ -1,0 +1,337 @@
+/* =========================================================
+   AI Research Assistant — "Field Notebook" theme
+   Palette:
+     --cover      #1F2A24  deep notebook-cover green
+     --gold       #E8C547  highlighter accent
+     --paper      #F3EEDD  warm paper
+     --paper-line #DCD2AE  ruled line
+     --ink        #241F16  primary ink
+     --ink-soft   #6B6350  secondary ink
+     --pen        #3B6E8F  blueprint pen (links / focus)
+     --correct    #B33F3F  correction red (destructive)
+   ========================================================= */
+
+:root{
+  --cover: #1F2A24;
+  --cover-2: #182119;
+  --gold: #E8C547;
+  --gold-dim: #C8A93A;
+  --paper: #F3EEDD;
+  --paper-line: #DCD2AE;
+  --ink: #241F16;
+  --ink-soft: #6B6350;
+  --pen: #3B6E8F;
+  /* --correct: #B33F3F; */
+  --radius: 3px;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection{ background: var(--gold); color: var(--ink); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar{ width: 8px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: var(--paper-line); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--ink-soft); }
+
+.container{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- Header: notebook cover ---------- */
+.header{
+  position: relative;
+  background: linear-gradient(160deg, var(--cover), var(--cover-2));
+  padding: 22px 18px 20px;
+  overflow: hidden;
+}
+
+/* stitched edge along the bottom of the "cover" */
+.header::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 0;
+  border-bottom: 1px dashed rgba(243, 238, 221, 0.25);
+}
+
+/* folded corner tab, like a card-catalog label */
+.header::before{
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 22px 22px 0;
+  border-color: transparent var(--gold) transparent transparent;
+  opacity: 0.9;
+}
+
+.header h2{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.2px;
+  color: var(--paper);
+}
+
+/* .header h2::before{
+  content: "◆ ";
+  color: var(--gold);
+  font-size: 11px;
+  vertical-align: middle;
+} */
+
+/* small eyebrow line under the title, feels like a subject/date field */
+.header h2::after{
+  display: block;
+  content: "· live analysis";
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(243, 238, 221, 0.55);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+/* ---------- Actions ---------- */
+.actions{
+  display: flex;
+  gap: 8px;
+  padding: 16px 18px 0;
+  background: var(--paper);
+}
+
+button{
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+button:focus-visible{
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+#summarize-button{
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--gold);
+  border: 1px solid var(--ink);
+  letter-spacing: 0.3px;
+}
+
+/* #summarize-button::before{
+  content: "✦ ";
+} */
+
+#summarize-button:hover{
+  background: #34301f;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(36,31,22,0.15);
+}
+
+#summarize-button:active{
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ---------- Notes: ruled index card ---------- */
+.notes{
+  position: relative;
+  padding: 18px;
+}
+
+#notes{
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+
+  /* Extra left padding so text doesn't overlap the margin line */
+  padding: 14px 14px 14px 20px;
+
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+
+  /* Ruled horizontal lines + red vertical margin line, both baked into
+     the background so they scale correctly with resize/content and
+     never drift out of position (previously handled via a fragile
+     absolutely-positioned ::after — removed). */
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      var(--paper-line) 28px
+    ),
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 29px,
+      rgba(179, 63, 63, 0.35) 29px,
+      rgba(179, 63, 63, 0.35) 30px,
+      transparent 30px
+    );
+
+  background-color: var(--paper);
+  color: var(--ink);
+
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 28px;
+
+  outline: none;
+}
+
+#notes:focus{
+  border-color: var(--pen);
+  box-shadow: 0 0 0 3px rgba(59,110,143,0.15);
+}
+
+#notes::placeholder{
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+#save-notes-button{
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--pen);
+  border: 1px solid var(--pen);
+}
+
+#save-notes-button:hover{
+  background: rgba(59, 110, 143, 0.08);
+}
+
+/* ---------- Results: highlighted findings ---------- */
+#results{
+  margin: 0 18px 18px;
+  padding: 0;
+  min-height: 40px;
+}
+
+#results:empty{ display: none; }
+
+#results > *{
+  position: relative;
+  padding: 12px 14px 12px 16px;
+  margin-bottom: 8px;
+  background: rgba(232, 197, 71, 0.18);
+  border-left: 3px solid var(--gold-dim);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 13px;
+  color: var(--ink);
+  animation: reveal 0.35s ease both;
+}
+
+@keyframes reveal{
+  from{ opacity: 0; transform: translateY(4px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Signature element: scanning highlighter ----------
+   Toggle the "is-scanning" class on #notes (via sidepanel.js)
+   while a summarize request is in flight — a thin gold beam
+   sweeps down the page, like a highlighter moving over the notes. */
+.notes.is-scanning #notes{
+  background-image:
+    linear-gradient(var(--paper), var(--paper)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--paper-line) 28px),
+    linear-gradient(
+      to right,
+      transparent 0, transparent 29px,
+      rgba(179, 63, 63, 0.35) 29px, rgba(179, 63, 63, 0.35) 30px,
+      transparent 30px
+    ),
+    linear-gradient(to bottom, transparent, rgba(232,197,71,0.55) 8px, transparent 16px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 40px;
+  background-position: 0 0, 0 0, 0 0, 0 -40px;
+  animation: scan 1.1s linear infinite;
+}
+
+@keyframes scan{
+  from{ background-position: 0 0, 0 0, 0 0, 0 -40px; }
+  to{ background-position: 0 0, 0 0, 0 0, 0 260px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #results > *{ animation: none; }
+  .notes.is-scanning #notes{ animation: none; }
+  button:hover{ transform: none; }
+}
+
+/* Narrow panel safeguard */
+@media (max-width: 260px){
+  .header, .actions, .notes{ padding-left: 12px; padding-right: 12px; }
+}
+
+
+#suggest-button{
+  flex: 1;
+  padding: 10px 14px;
+  background: transparent;
+  color: var(--pen);
+  border: 1px solid var(--pen);
+  letter-spacing: 0.3px;
+}
+
+#suggest-button:hover{
+  background: rgba(59, 110, 143, 0.08);
+  transform: translateY(-1px);
+}
+
+#suggest-button:active{
+  transform: translateY(0);
+}
+
+/* Suggestion chips */
+.suggestions-wrap{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.suggestion-chip{
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  background: rgba(59, 110, 143, 0.1);
+  border: 1px solid rgba(59, 110, 143, 0.35);
+  color: var(--pen);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.suggestion-chip:hover{
+  background: rgba(59, 110, 143, 0.2);
+}
